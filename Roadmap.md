@@ -2,7 +2,7 @@ Overall:
 * New releases should occur every ~3 months (depending on the workload, requests and contributions)
 * Also contains details about the UI
 
->= 1.4 
+1.4 and beyond
 * Implement additional clients: JMS
 * Additional protocols: Openwire, WebSphere MQ, AMQ 0-9-1
 
