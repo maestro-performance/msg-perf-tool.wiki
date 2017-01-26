@@ -1,0 +1,26 @@
+Overall:
+* New releases should occur every ~3 months
+
+1.3 
+* Add support for data migration on the loader, so that data from older DB versions can be used in newer releases
+* Add CLI analyzer tools
+* Add CI tools to interact w/ the DB
+
+1.2
+* Improve storage for performance test
+ * Replace the loader w/ a faster one
+* Add support for distinguishing individual clients in the generated test data
+ * Adjust the UI as well
+* Improve system concurrency and replace the fork-based concurrent engine
+
+1.1
+* Add ability to collect additional metrics from the producer system (aka "probes")
+* Add experimental MQTT support
+* Fix minor AMQP 1.0 issues (ie.: incorrect settling modes)
+* Improved support for Apache Artemis
+* Add ability to "guess" the maximum sustained throughput for a broker without having to run a longer test scenario (aka tune guessing)
+* Improved CLI help and user interaction
+* Access to Brokers' REST management interface for better test orchestration
+
+< 1.0 
+* Initial development and maturing the tool
