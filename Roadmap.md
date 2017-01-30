@@ -20,6 +20,7 @@
  * Adjust the UI as well
 * Improve system concurrency and replace the fork-based concurrent engine
 * Add support for displaying information about different clients under test (i.e.: including version, language and other performance relevant details).
+* Support performance data from other clients on UI
 
 # 1.1
 * Add ability to collect additional metrics from the producer system (aka "probes")
