@@ -139,7 +139,7 @@ The msg-perf-tool can collect network and JVM information as part of the test. T
 
 ### Naming format
 
-The receiver latency data stores the throughput data recorded by the receiver during the test. Its naming format is 
+The sender network data stores the network throughput data recorded by the sender client during the test. Its naming format is 
 `network-statistics-<id>.csv`. The <id> field is a unique identifier, within the test cycle, for the sender client. On the msg-perf-tool, the ID represents the parent process ID for the network probe thread. There will be only one file of this per test execution.
 
 ### Data format
@@ -150,6 +150,15 @@ The file contains 2 fields, in the following order: timestamp, transfered bytes 
 * timestamp: the date and time for the data sample in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) or `YYYY-MM DD hh:mm:ss` using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
 * tx: the number of bytes sent through the configured interface as available via appropriate Linux proc interface.
 * rx: the number of bytes received through the configured interface as available via appropriate Linux proc interface.
+
+### Sampling Interval
+
+The default sampling interval is 1 second. 
+
+### Example
+
+A sample performance record showing the header and 10 sender network records for a file named `network-statistics-24797.csv`:
+
 
     timestamp;tx;rx
     2017-02-20 17:08:51;45730;93886
@@ -162,5 +171,69 @@ The file contains 2 fields, in the following order: timestamp, transfered bytes 
     2017-02-20 17:08:58;16354101;15232392
     2017-02-20 17:08:59;15793894;14713115
     2017-02-20 17:09:00;16304139;15083231
+
+
+## Broker JVM information
+
+### Naming format
+
+The broker JVM information stores the throughput data recorded by the receiver during the test. Its naming format is 
+`broker-jvm-statistics-<id>.csv`. The <id> field is a unique identifier, within the test cycle, for the sender client. On the msg-perf-tool, the ID represents the parent process ID for the JVM probe thread. There will be only one file of this per test execution.
+
+### Data format
+
+The file contains 27 fields, in the following order (by name): timestamp, system load, open file descriptors, free file descriptors, free physical memory, swap free, swap committed, eden inital, eden committed, eden max, eden used, survivor inital memory, survivor committed memory, survivor max memory, survivor used memory, tenured inital  memory, tenured committed memory, tenured max memory, tenured used memory, permgerm or metaspace inital memory, permgerm or metaspace committed memory, permgerm or metaspace max memory, permgerm or metaspace used memory, queue size, queue consumers, number of acknowledged messages and number of expired messages. 
+
+**Fields** (by header name):
+* timestamp: the date and time for the data sample in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) or `YYYY-MM DD hh:mm:ss` using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
+* load: system load
+* open fds: number of opened filed descriptors.
+* free fds: number of free file descriptors.
+* free mem: free physical memory.
+* swap free: swap free memory.
+* swap committed: swap committed memory.
+* eden inital: eden initial memory.
+* eden committed: eden committed memory.
+* eden max: eden maximum (limit) memory.
+* eden used: eden used memory.
+* survivor inital: survivor initial memory.
+* survivor committed: survivor committed memory
+* survivor max: survivor maximum (limit) memory.
+* survivor used: survivor used memory.
+* tenured inital: tenured inital memory.
+* tenured committed: tenured committed memory.
+* tenured max: tenured max memory.
+* tenured used: tenured used memory.
+* pm inital: permgerm or metaspace initial memory (either permgen or metaspace depending the JVM version).
+* pm committed: permgerm or metaspace committed memory (either permgen or metaspace depending the JVM version).
+* pm max: permgerm or metaspace maximum memory (either permgen or metaspace depending the JVM version).
+* pm used: permgerm or metaspace used memory (either permgen or metaspace depending the JVM version).
+* queue size: number of messages waiting for processing on the queue.
+* consumers: number of consumers connected to the queue.
+* ack: number of acknowledged messages on the queue.
+* exp: number of expired messages on the queue.
+
+### Sampling Interval
+
+The default sampling interval is 30 seconds.
+
+### Example
+
+A sample performance record showing the header and 10 sender network records for a file named `broker-jvm-statistics-24797.csv`:
+
+    timestamp;load;open fds;free fds;free mem;swap free;swap committed;eden inital;eden committed;eden max;eden used;survivor inital;survivor committed;survivor max;survivor used;tenured inital;tenured committed;tenured max;tenured used;pm inital;pm committed;pm max;pm used;queue size;consumers;ack;exp;
+    2017-02-20 17:08:51;0.6;480;3616;7026;7026;6733;128;186;313;157;21;13;13;3;341;390;683;127;0;36;0;35;35;1;329;0
+    2017-02-20 17:09:01;1.1;479;3617;6648;6648;6833;128;319;322;53;21;9;9;0;341;390;683;312;0;37;0;36;26;1;114414;0
+    2017-02-20 17:09:12;1.8;479;3617;6642;6642;6833;128;337;337;295;21;2;2;0;341;390;683;314;0;37;0;36;13;1;238379;0
+    2017-02-20 17:09:23;2.2;479;3617;6622;6622;6833;128;327;328;159;21;6;6;0;341;390;683;328;0;37;0;36;775;1;367204;0
+    2017-02-20 17:09:34;2.7;479;3617;6617;6617;6833;128;339;339;277;21;1;1;0;341;390;683;330;0;37;0;36;14;1;494271;0
+    2017-02-20 17:09:44;3.0;479;3617;6608;6608;6833;128;336;336;181;21;2;2;0;341;390;683;336;0;37;0;36;22;1;620387;0
+    2017-02-20 17:09:55;3.3;479;3617;6598;6598;6833;128;337;338;313;21;1;1;0;341;390;683;341;0;37;0;36;12;1;749224;0
+    2017-02-20 17:10:06;3.4;479;3617;6588;6588;6833;128;339;339;159;21;1;1;0;341;390;683;344;0;37;0;36;8;1;874988;0
+    2017-02-20 17:10:16;3.6;479;3617;6580;6580;6833;128;339;339;94;21;1;1;0;341;390;683;346;0;37;0;36;19;1;1001186;0
+    2017-02-20 17:10:27;3.8;479;3617;6575;6575;6833;128;339;339;14;21;1;1;0;341;390;683;348;0;37;0;36;10;1;1128183;0
+
+
+
 
 
