@@ -215,7 +215,7 @@ The file contains 27 fields, in the following order (by name): timestamp, system
 
 ### Sampling Interval
 
-The default sampling interval is 30 seconds.
+The default sampling interval is 10 seconds, although the reported time on the CSV file may differ slightly due to the latency of obtaining this information from the remote JVM.
 
 ### Example
 
