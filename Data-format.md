@@ -24,7 +24,7 @@ The sender throughput data stores the throughput data recorded by the sender dur
 
 ### Data format
 
-The file contains 4 fields, in the following order: timestamp, count and rate. 
+The file contains 3 fields, in the following order: timestamp, count and rate. 
 
 **Fields:**
 * timestamp: the date and time for the data sample in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) or `YYYY-MM DD hh:mm:ss` using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
@@ -39,7 +39,7 @@ The default sampling interval is 10 seconds. The sampling interval is currently 
 
 A sample performance record showing the header and 10 sender throughput records for a file named `sender-throughput-25628.csv`:
 
-    timestamp;count;duration;rate
+    timestamp;count;rate
     2017-03-02 14:25:31;1;0.10
     2017-03-02 14:25:41;148761;14876.10
     2017-03-02 14:25:51;183077;18307.70
@@ -62,7 +62,7 @@ The receiver throughput data stores the throughput data recorded by the receiver
 
 ### Data format
 
-The file contains 4 fields, in the following order: timestamp, count and rate. 
+The file contains 3 fields, in the following order: timestamp, count and rate. 
 
 **Fields:**
 * timestamp: the date and time for the data sample in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) or `YYYY-MM DD hh:mm:ss` using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
@@ -77,7 +77,7 @@ The default sampling interval is 10 seconds. The sampling interval is currently 
 
 A sample performance record showing the header and 10 receiver throughput records for a file named `receiver-throughput-25626.csv`:
 
-    timestamp;count;duration;rate
+    timestamp;count;rate
     2017-03-02 14:25:31;1;0.10
     2017-03-02 14:25:41;165811;16581.10
     2017-03-02 14:25:51;187848;18784.80
@@ -93,5 +93,41 @@ A sample performance record showing the header and 10 receiver throughput record
 ## Receiver Latency Data
 
 ### Naming format
+
+The receiver latency data stores the throughput data recorded by the receiver during the test. Its naming format is 
+`receiver-latency-<id>.csv`. The <id> field is a unique identifier, within the test cycle, for the receiver client. For the msg-perf-tool the PID of process is used as the identifier.
+
+### Data format
+
+The file contains 2 fields, in the following order: milliseconds timestamp and latency.
+
+**Fields:**
+* milliseconds timestamp: the date and time for the data sample, down to milliseconds scale, in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) for the most significant part of the data format plus a fixed 3-digit wide subfield for the milliseconds. The most and least significant parts are separate by a dot character (.). The format can be more easily understood by the following W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime): `YYYY-MM DD hh:mm:ss.sss` (where `YYYY-MM DD hh:mm:ss` is the most significant part representing the date and time, and `.sss` is the separator plus the milliseconds representing the least significant part. The millisecond timestamp represents the exact point in time, down to millisecond, on which the message was successfully retrieved by the client. **There may be slight variations on the understanding of this value depending on the protocol and client implementation**.
+* latency: the time interval, in milliseconds, between the moment on which the message was created on the sender and successfully retrieved on the receiver.
+
+### Sampling Interval
+
+The default sampling interval is real time. That means that the metrics for every single message is analyzed and recorded.
+
+
+### Example
+
+A sample performance record showing the header and 10 receiver throughput records for a file named `receiver-latency-25626.csv`:
+
+    creation;latency
+    2017-03-02 14:25:30.786;432
+    2017-03-02 14:25:31.164;56
+    2017-03-02 14:25:31.164;65
+    2017-03-02 14:25:31.164;65
+    2017-03-02 14:25:31.164;65
+    2017-03-02 14:25:31.164;69
+    2017-03-02 14:25:31.164;70
+    2017-03-02 14:25:31.164;71
+    2017-03-02 14:25:31.164;72
+    2017-03-02 14:25:31.164;73
+
+**Beware**: the latency file can grow very large, depending on how much load your environment can sustain. In average, it generates about 1.1Gb of data for each hour of tests, on my test environment (sustaining aroung 18k messages per second).
+
+
 
 
