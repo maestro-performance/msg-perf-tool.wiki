@@ -129,5 +129,38 @@ A sample performance record showing the header and 10 receiver throughput record
 **Beware**: the latency file can grow very large, depending on how much load your environment can sustain. In average, it generates about 1.1Gb of data for each hour of tests, on my test environment (sustaining aroung 18k messages per second).
 
 
+# Probe Data
+
+The msg-perf-tool can collect network and JVM information as part of the test. This section document these data formats. These metrics are only collected when running the performance clients on Linux.
+
+**Beware**: network and JVM probing are considered an experimental feature at the moment and not fully mature, therefore the data format may change in the future (although radical changes to this format are very unlikely).
+
+## Sender Network Data
+
+### Naming format
+
+The receiver latency data stores the throughput data recorded by the receiver during the test. Its naming format is 
+`network-statistics-<id>.csv`. The <id> field is a unique identifier, within the test cycle, for the sender client. On the msg-perf-tool, the ID represents the parent process ID for the network probe thread. There will be only one file of this per test execution.
+
+### Data format
+
+The file contains 2 fields, in the following order: timestamp, transfered bytes and received bytes.
+
+**Fields:**
+* timestamp: the date and time for the data sample in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) or `YYYY-MM DD hh:mm:ss` using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
+* tx: the number of bytes sent through the configured interface as available via appropriate Linux proc interface.
+* rx: the number of bytes received through the configured interface as available via appropriate Linux proc interface.
+
+    timestamp;tx;rx
+    2017-02-20 17:08:51;45730;93886
+    2017-02-20 17:08:52;5858808;3510898
+    2017-02-20 17:08:53;13082781;9480214
+    2017-02-20 17:08:54;13246170;11930496
+    2017-02-20 17:08:55;13737007;13871309
+    2017-02-20 17:08:56;13539821;14726394
+    2017-02-20 17:08:57;14605567;15988223
+    2017-02-20 17:08:58;16354101;15232392
+    2017-02-20 17:08:59;15793894;14713115
+    2017-02-20 17:09:00;16304139;15083231
 
 
