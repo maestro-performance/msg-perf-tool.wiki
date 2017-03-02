@@ -24,11 +24,24 @@ The sender throughput data stores the throughput data recorded by the sender dur
 
 ### Data format
 
-The file contains 4 fields, in the following order: timestamp, count, duration and rate. 
+The file contains 4 fields, in the following order: timestamp, count and rate. 
 
 **Fields:**
-* timestamp: the date and time for the data sample in the format %Y-%m-%d %H:%M:%S (according to Glibc's strftime specification) or YYYY-MM DD hh:mm:ss using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
+* timestamp: the date and time for the data sample in the format `%Y-%m-%d %H:%M:%S` (according to Glibc's strftime specification) or `YYYY-MM DD hh:mm:ss` using the W3C defined standard for [datetime](https://www.w3.org/TR/NOTE-datetime).
 * count: the number of messages successfully put in the broker in the data sampling interval.
-* duration:
+* rate: the average rate on which the messages where successfully put in the broker within the sampling interval.
 
-Sample
+### Sampling Interval
+
+The default sampling interval is 10 seconds. The sampling interval is currently fixed on the code but may become configurable in the future.
+
+### Example
+
+A sample performance record showing the header and 10 sender throughput records for a file named `sender-throughput-25628.csv`:
+
+
+
+
+
+asdf
+
