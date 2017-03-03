@@ -21,6 +21,7 @@
 * Improve system concurrency and replace the fork-based concurrent engine
 * Add support for displaying information about different clients under test (i.e.: including version, language and other performance relevant details).
 * Support performance data from other clients on UI
+* Improve support for high precision time data
 
 # 0.1.2
 * Add ability to collect additional metrics from the producer system (aka "probes")
